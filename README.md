@@ -691,3 +691,16 @@ html, body, button, .btn, .app-icon-btn, canvas {
 #flappyCanvas, .click-zone {
   touch-action: none;
 }
+// منع Double-Tap Zoom على أزرار اللعب والكانفاس
+let lastTouchEnd = 0;
+document.addEventListener("touchend", (e) => {
+  const now = Date.now();
+  if (now - lastTouchEnd <= 300) {
+    e.preventDefault();
+  }
+  lastTouchEnd = now;
+}, { passive: false });
+
+document.addEventListener("dblclick", (e) => {
+  e.preventDefault();
+}, { passive: false });
