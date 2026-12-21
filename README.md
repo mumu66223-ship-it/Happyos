@@ -735,3 +735,5 @@
   </script>
 </body>
 </html>
+<link rel="icon" type="image/png" sizes="192x192" href="./icon.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="./icon.png?v=2">
