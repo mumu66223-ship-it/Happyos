@@ -11,19 +11,43 @@
   <title>HappyOS Phone</title>
   <style>
     :root {
-      --bg1: #0f172a;
-      --bg2: #1e1b4b;
-      --accent: #38bdf8;
+      --bg1: #0b1220;
+      --bg2: #064e3b;
+      --accent: #22c55e;
       --glass: rgba(255, 255, 255, 0.12);
       --glass-strong: #0b1222;
       --border: rgba(255, 255, 255, 0.16);
       --text: #f8fafc;
       --muted: #cbd5e1;
     }
-    body.theme-emerald { --bg2: #064e3b; --accent: #34d399; }
-    body.theme-sunset  { --bg2: #7c2d12; --accent: #fb923c; }
+    body.theme-green {
+      --bg2: #064e3b;
+      --accent: #22c55e;
+    }
+    body.theme-red {
+      --bg2: #7f1d1d;
+      --accent: #f43f5e;
+    }
+    body.theme-gold {
+      --bg2: #78350f;
+      --accent: #facc15;
+    }
 
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+    textarea, input {
+      user-select: text;
+      -webkit-user-select: text;
+      touch-action: auto;
+    }
+
     body {
       margin: 0;
       min-height: 100vh;
@@ -41,7 +65,7 @@
       height: min(860px, 95vh);
       border-radius: 38px;
       border: 6px solid #334155;
-      background: rgba(15, 23, 42, 0.6);
+      background: rgba(15, 23, 42, 0.65);
       backdrop-filter: blur(18px);
       box-shadow: 0 25px 70px rgba(0, 0, 0, 0.6);
       display: flex;
@@ -126,7 +150,7 @@
 
     .dots { display: flex; justify-content: center; gap: 7px; padding-bottom: 6px; }
     .dot { width: 7px; height: 7px; border-radius: 999px; background: rgba(255,255,255,0.35); border: none; padding: 0; cursor: pointer; }
-    .dot.active { width: 18px; background: var(--text); }
+    .dot.active { width: 18px; background: var(--accent); }
 
     .dock {
       margin: 0 14px 14px;
@@ -141,7 +165,6 @@
     }
     .dock .icon-box { width: 54px; height: 54px; border-radius: 15px; font-size: 1.55rem; }
 
-    /* نافذة التطبيق المعزولة بالكامل */
     .app-view {
       position: absolute;
       inset: 0;
@@ -192,6 +215,7 @@
       outline: none;
     }
     textarea { min-height: 220px; resize: none; line-height: 1.6; }
+
     .btn {
       padding: 12px;
       border-radius: 14px;
@@ -203,7 +227,8 @@
       text-decoration: none;
       text-align: center;
     }
-    .btn.accent { background: var(--accent); color: #06101d; border: none; }
+    .btn.accent { background: var(--accent); color: #07111a; border: none; }
+    .btn.selected { outline: 2px solid var(--text); }
     .row { display: flex; gap: 8px; }
     .row > * { flex: 1; }
 
@@ -237,7 +262,7 @@
       border: 1px solid var(--border);
       background: #0ea5e9;
       display: block;
-      touch-action: manipulation;
+      touch-action: none;
     }
 
     .home-bar {
@@ -251,7 +276,7 @@
     }
   </style>
 </head>
-<body>
+<body class="theme-green">
   <div class="phone">
     <div class="status-bar">
       <span id="statusTime">--:--</span>
@@ -286,7 +311,7 @@
             <span class="app-label">الحاسبة</span>
           </button>
           <button type="button" class="app-icon-btn" data-open="todo">
-            <div class="icon-box" style="background:linear-gradient(135deg,#10b981,#047857);">✅</div>
+            <div class="icon-box" style="background:linear-gradient(135deg,#16a34a,#047857);">✅</div>
             <span class="app-label">المهام</span>
           </button>
           <button type="button" class="app-icon-btn" data-open="settings">
@@ -297,11 +322,11 @@
 
         <div class="page">
           <button type="button" class="app-icon-btn" data-open="timer">
-            <div class="icon-box" style="background:linear-gradient(135deg,#ec4899,#be185d);">⏱️</div>
+            <div class="icon-box" style="background:linear-gradient(135deg,#e11d48,#9f1239);">⏱️</div>
             <span class="app-label">المؤقت</span>
           </button>
           <button type="button" class="app-icon-btn" data-open="info">
-            <div class="icon-box" style="background:linear-gradient(135deg,#8b5cf6,#6d28d9);">📱</div>
+            <div class="icon-box" style="background:linear-gradient(135deg,#ca8a04,#854d0e);">📱</div>
             <span class="app-label">عن النظام</span>
           </button>
         </div>
@@ -321,7 +346,7 @@
         <div class="icon-box" style="background:linear-gradient(135deg,#f59e0b,#d97706);">📝</div>
       </button>
       <button type="button" class="app-icon-btn" data-open="todo">
-        <div class="icon-box" style="background:linear-gradient(135deg,#10b981,#047857);">✅</div>
+        <div class="icon-box" style="background:linear-gradient(135deg,#16a34a,#047857);">✅</div>
       </button>
       <button type="button" class="app-icon-btn" data-open="settings">
         <div class="icon-box" style="background:linear-gradient(135deg,#64748b,#475569);">⚙️</div>
@@ -380,17 +405,18 @@
         <div id="view-settings" class="app-screen hidden">
           <label style="display:block;margin-bottom:6px;color:var(--muted);">اسم المستخدم</label>
           <input type="text" id="nameInput" placeholder="مرتضى">
-          <div class="row" style="margin-top:10px;">
-            <button type="button" class="btn" data-theme="">نيلي</button>
-            <button type="button" class="btn" data-theme="theme-emerald">زمردي</button>
-            <button type="button" class="btn" data-theme="theme-sunset">غروب</button>
+          <label style="display:block;margin:14px 0 6px;color:var(--muted);">ثيم النظام</label>
+          <div class="row">
+            <button type="button" class="btn" data-theme="theme-green" style="border-color:#22c55e;">🟢 أخضر</button>
+            <button type="button" class="btn" data-theme="theme-red" style="border-color:#f43f5e;">🔴 أحمر</button>
+            <button type="button" class="btn" data-theme="theme-gold" style="border-color:#facc15;">🟡 ذهبي</button>
           </div>
-          <button type="button" class="btn accent" id="saveSettings" style="margin-top:12px;width:100%;">حفظ</button>
+          <button type="button" class="btn accent" id="saveSettings" style="margin-top:14px;width:100%;">حفظ</button>
         </div>
 
         <div id="view-info" class="app-screen hidden">
           <h3 style="margin-top:0;">HappyOS Phone</h3>
-          <p style="color:var(--muted);line-height:1.7;">كل تطبيق يفتح بمعزل تام عن الباقيات، مع لعبة Flappy Bird مدمجة داخل قسم الألعاب.</p>
+          <p style="color:var(--muted);line-height:1.7;">ثيمات النظام: أخضر، أحمر، وذهبي. كل تطبيق معزول بالكامل مع لعبة Flappy Bird.</p>
         </div>
       </div>
       <div class="home-bar" id="homeBar"></div>
@@ -409,6 +435,22 @@
         settings: "الإعدادات",
         info: "عن النظام"
       };
+
+      // منع Double-Tap Zoom على سفاري
+      let lastTouchEnd = 0;
+      document.addEventListener("touchend", (e) => {
+        if (e.target.closest("textarea, input")) return;
+        const now = Date.now();
+        if (now - lastTouchEnd <= 300) {
+          e.preventDefault();
+        }
+        lastTouchEnd = now;
+      }, { passive: false });
+
+      document.addEventListener("dblclick", (e) => {
+        if (e.target.closest("textarea, input")) return;
+        e.preventDefault();
+      }, { passive: false });
 
       // Flappy Bird
       const canvas = byId("flappyCanvas");
@@ -503,7 +545,8 @@
         }
       }
 
-      function flap() {
+      function flap(e) {
+        if (e && e.cancelable) e.preventDefault();
         if (!fbRunning) {
           resetFlappy();
           fbRunning = true;
@@ -515,8 +558,8 @@
         birdVy = -7.2;
       }
 
-      canvas.addEventListener("pointerdown", flap);
-      byId("fbStartBtn").addEventListener("click", flap);
+      canvas.addEventListener("pointerdown", flap, { passive: false });
+      byId("fbStartBtn").addEventListener("pointerdown", flap, { passive: false });
       window.addEventListener("keydown", (e) => {
         if (e.code === "Space" && !byId("view-games").classList.contains("hidden")) {
           e.preventDefault();
@@ -657,24 +700,36 @@
         clearInterval(interval); interval = null; sec = 0; drawTimer();
       });
 
+      const allowedThemes = ["theme-green", "theme-red", "theme-gold"];
       const savedName = localStorage.getItem("happy_phone_name") || "مرتضى";
-      const savedTheme = localStorage.getItem("happy_phone_theme") || "";
+      let themeChoice = localStorage.getItem("happy_phone_theme") || "theme-green";
+      if (!allowedThemes.includes(themeChoice)) themeChoice = "theme-green";
+
+      function applyTheme(t) {
+        document.body.classList.remove(...allowedThemes);
+        document.body.classList.add(t);
+        document.querySelectorAll("[data-theme]").forEach((btn) => {
+          btn.classList.toggle("selected", btn.getAttribute("data-theme") === t);
+        });
+      }
+
       byId("nameInput").value = savedName;
       byId("ownerLabel").textContent = savedName;
-      if (savedTheme) document.body.classList.add(savedTheme);
-      let themeChoice = savedTheme;
+      applyTheme(themeChoice);
+
       document.querySelectorAll("[data-theme]").forEach((b) => {
         b.addEventListener("click", () => {
           themeChoice = b.getAttribute("data-theme");
-          document.body.classList.remove("theme-emerald", "theme-sunset");
-          if (themeChoice) document.body.classList.add(themeChoice);
+          applyTheme(themeChoice);
         });
       });
+
       byId("saveSettings").addEventListener("click", () => {
         const n = (byId("nameInput").value || "").trim() || "مرتضى";
         localStorage.setItem("happy_phone_name", n);
         localStorage.setItem("happy_phone_theme", themeChoice);
         byId("ownerLabel").textContent = n;
+        applyTheme(themeChoice);
       });
     })();
   </script>
