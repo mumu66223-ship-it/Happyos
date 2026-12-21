@@ -680,3 +680,14 @@
   </script>
 </body>
 </html>
+/* منع الزوم والتحديد أثناء اللعب على سفاري */
+html, body, button, .btn, .app-icon-btn, canvas {
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+#flappyCanvas, .click-zone {
+  touch-action: none;
+}
