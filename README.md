@@ -15,7 +15,7 @@
       --bg2: #1e1b4b;
       --accent: #38bdf8;
       --glass: rgba(255, 255, 255, 0.12);
-      --glass-strong: rgba(15, 23, 42, 0.86);
+      --glass-strong: #0b1222;
       --border: rgba(255, 255, 255, 0.16);
       --text: #f8fafc;
       --muted: #cbd5e1;
@@ -35,14 +35,13 @@
       padding: 12px;
     }
 
-    /* إطار الهاتف */
     .phone {
       width: 100%;
       max-width: 420px;
       height: min(860px, 95vh);
       border-radius: 38px;
       border: 6px solid #334155;
-      background: rgba(15, 23, 42, 0.55);
+      background: rgba(15, 23, 42, 0.6);
       backdrop-filter: blur(18px);
       box-shadow: 0 25px 70px rgba(0, 0, 0, 0.6);
       display: flex;
@@ -51,7 +50,6 @@
       position: relative;
     }
 
-    /* شريط الحالة العلوي */
     .status-bar {
       display: flex;
       justify-content: space-between;
@@ -59,15 +57,10 @@
       padding: 10px 20px 6px;
       font-size: 0.82rem;
       font-weight: 700;
+      z-index: 5;
     }
-    .notch {
-      width: 112px;
-      height: 22px;
-      background: #020617;
-      border-radius: 999px;
-    }
+    .notch { width: 112px; height: 22px; background: #020617; border-radius: 999px; }
 
-    /* الشاشة الرئيسية */
     .home {
       flex: 1;
       padding: 14px 18px 10px;
@@ -131,24 +124,10 @@
     }
     .app-label { font-size: 0.75rem; font-weight: 600; text-shadow: 0 1px 4px rgba(0,0,0,0.7); }
 
-    .dots {
-      display: flex;
-      justify-content: center;
-      gap: 7px;
-      padding-bottom: 6px;
-    }
-    .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.35);
-      border: none;
-      padding: 0;
-      cursor: pointer;
-    }
+    .dots { display: flex; justify-content: center; gap: 7px; padding-bottom: 6px; }
+    .dot { width: 7px; height: 7px; border-radius: 999px; background: rgba(255,255,255,0.35); border: none; padding: 0; cursor: pointer; }
     .dot.active { width: 18px; background: var(--text); }
 
-    /* Dock السفلي */
     .dock {
       margin: 0 14px 14px;
       padding: 10px 12px;
@@ -162,24 +141,26 @@
     }
     .dock .icon-box { width: 54px; height: 54px; border-radius: 15px; font-size: 1.55rem; }
 
-    /* تطبيق مفتوح بملء الشاشة */
+    /* نافذة التطبيق المعزولة بالكامل */
     .app-view {
       position: absolute;
       inset: 0;
       background: var(--glass-strong);
-      backdrop-filter: blur(20px);
       display: flex;
       flex-direction: column;
-      z-index: 20;
+      z-index: 30;
     }
-    .app-view.hidden { display: none; }
+    .hidden { display: none !important; }
+
     .app-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       padding: 44px 16px 12px;
+      background: #0f172a;
       border-bottom: 1px solid var(--border);
       font-weight: 800;
+      flex-shrink: 0;
     }
     .close-btn {
       border: 1px solid var(--border);
@@ -197,12 +178,14 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
+      background: var(--glass-strong);
     }
+
     textarea, input {
       width: 100%;
       border-radius: 14px;
       border: 1px solid var(--border);
-      background: rgba(2, 6, 23, 0.7);
+      background: #020617;
       color: var(--text);
       padding: 12px;
       font-size: 0.95rem;
@@ -217,13 +200,15 @@
       color: var(--text);
       font-weight: 700;
       cursor: pointer;
+      text-decoration: none;
+      text-align: center;
     }
     .btn.accent { background: var(--accent); color: #06101d; border: none; }
     .row { display: flex; gap: 8px; }
     .row > * { flex: 1; }
 
     .calc-disp {
-      background: rgba(2, 6, 23, 0.75);
+      background: #020617;
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 16px;
@@ -234,13 +219,35 @@
     }
     .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 
+    .game-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    canvas#flappyCanvas {
+      width: 100%;
+      height: 360px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: #0ea5e9;
+      display: block;
+      touch-action: manipulation;
+    }
+
     .home-bar {
       width: 128px;
       height: 5px;
       border-radius: 999px;
       background: rgba(255,255,255,0.65);
-      margin: 0 auto 10px;
+      margin: 8px auto 12px;
       cursor: pointer;
+      flex-shrink: 0;
     }
   </style>
 </head>
@@ -265,8 +272,11 @@
       </div>
 
       <div class="pages" id="pages">
-        <!-- صفحة 1 -->
         <div class="page">
+          <button type="button" class="app-icon-btn" data-open="games">
+            <div class="icon-box" style="background:linear-gradient(135deg,#0284c7,#1d4ed8);">🎮</div>
+            <span class="app-label">الألعاب</span>
+          </button>
           <button type="button" class="app-icon-btn" data-open="notes">
             <div class="icon-box" style="background:linear-gradient(135deg,#f59e0b,#d97706);">📝</div>
             <span class="app-label">المفكرة</span>
@@ -283,13 +293,8 @@
             <div class="icon-box" style="background:linear-gradient(135deg,#64748b,#475569);">⚙️</div>
             <span class="app-label">الإعدادات</span>
           </button>
-          <a class="app-icon-btn" href="https://mumu66223-ship-it.github.io/" target="_blank" rel="noopener" style="text-decoration:none;">
-            <div class="icon-box" style="background:linear-gradient(135deg,#0284c7,#1d4ed8);">🎮</div>
-            <span class="app-label">الألعاب</span>
-          </a>
         </div>
 
-        <!-- صفحة 2 -->
         <div class="page">
           <button type="button" class="app-icon-btn" data-open="timer">
             <div class="icon-box" style="background:linear-gradient(135deg,#ec4899,#be185d);">⏱️</div>
@@ -308,13 +313,12 @@
       </div>
     </main>
 
-    <!-- Dock -->
     <nav class="dock">
+      <button type="button" class="app-icon-btn" data-open="games">
+        <div class="icon-box" style="background:linear-gradient(135deg,#0284c7,#1d4ed8);">🎮</div>
+      </button>
       <button type="button" class="app-icon-btn" data-open="notes">
         <div class="icon-box" style="background:linear-gradient(135deg,#f59e0b,#d97706);">📝</div>
-      </button>
-      <button type="button" class="app-icon-btn" data-open="calc">
-        <div class="icon-box" style="background:linear-gradient(135deg,#334155,#0f172a);">🧮</div>
       </button>
       <button type="button" class="app-icon-btn" data-open="todo">
         <div class="icon-box" style="background:linear-gradient(135deg,#10b981,#047857);">✅</div>
@@ -324,14 +328,26 @@
       </button>
     </nav>
 
-    <!-- نافذة التطبيق -->
     <section class="app-view hidden" id="appView">
       <div class="app-header">
         <span id="appTitle">تطبيق</span>
         <button type="button" class="close-btn" id="closeApp">إغلاق</button>
       </div>
-      <div class="app-content">
-        <div id="view-notes" class="hidden">
+      <div class="app-content" id="appContent">
+        <div id="view-games" class="app-screen hidden">
+          <div class="game-hud">
+            <span>🐦 Flappy Bird</span>
+            <span>النقاط: <b id="fbScore">0</b></span>
+            <span>الأفضل: <b id="fbBest">0</b></span>
+          </div>
+          <canvas id="flappyCanvas" width="360" height="360"></canvas>
+          <div class="row">
+            <button type="button" class="btn accent" id="fbStartBtn">ابدأ / طيّر</button>
+            <a class="btn" href="https://mumu66223-ship-it.github.io/" target="_blank" rel="noopener">مركز الألعاب</a>
+          </div>
+        </div>
+
+        <div id="view-notes" class="app-screen hidden">
           <textarea id="notesArea" placeholder="اكتب ملاحظاتك هنا..."></textarea>
           <div class="row" style="margin-top:10px;">
             <button type="button" class="btn accent" id="saveNotes">حفظ</button>
@@ -340,12 +356,12 @@
           <p id="notesMsg" style="color:var(--muted);font-size:0.85rem;"></p>
         </div>
 
-        <div id="view-calc" class="hidden">
+        <div id="view-calc" class="app-screen hidden">
           <div class="calc-disp" id="calcDisp">0</div>
           <div class="calc-grid" id="calcGrid"></div>
         </div>
 
-        <div id="view-todo" class="hidden">
+        <div id="view-todo" class="app-screen hidden">
           <div class="row">
             <input type="text" id="todoInput" placeholder="أضف مهمة جديدة...">
             <button type="button" class="btn accent" id="addTodo" style="flex:0 0 auto;padding:0 18px;">إضافة</button>
@@ -353,7 +369,7 @@
           <div id="todoList" style="margin-top:12px;display:flex;flex-direction:column;gap:8px;"></div>
         </div>
 
-        <div id="view-timer" class="hidden" style="text-align:center;">
+        <div id="view-timer" class="app-screen hidden" style="text-align:center;">
           <div style="font-size:3rem;font-weight:800;font-variant-numeric:tabular-nums;margin:20px 0;" id="timerDisp">00:00</div>
           <div class="row">
             <button type="button" class="btn accent" id="timerStart">ابدأ / إيقاف</button>
@@ -361,7 +377,7 @@
           </div>
         </div>
 
-        <div id="view-settings" class="hidden">
+        <div id="view-settings" class="app-screen hidden">
           <label style="display:block;margin-bottom:6px;color:var(--muted);">اسم المستخدم</label>
           <input type="text" id="nameInput" placeholder="مرتضى">
           <div class="row" style="margin-top:10px;">
@@ -372,9 +388,9 @@
           <button type="button" class="btn accent" id="saveSettings" style="margin-top:12px;width:100%;">حفظ</button>
         </div>
 
-        <div id="view-info" class="hidden">
+        <div id="view-info" class="app-screen hidden">
           <h3 style="margin-top:0;">HappyOS Phone</h3>
-          <p style="color:var(--muted);line-height:1.7;">واجهة نظام هاتف تجريبية تعمل محلياً على المتصفح مع حفظ تلقائي للملاحظات والمهام والإعدادات.</p>
+          <p style="color:var(--muted);line-height:1.7;">كل تطبيق يفتح بمعزل تام عن الباقيات، مع لعبة Flappy Bird مدمجة داخل قسم الألعاب.</p>
         </div>
       </div>
       <div class="home-bar" id="homeBar"></div>
@@ -385,6 +401,7 @@
     (function () {
       const byId = (id) => document.getElementById(id);
       const titles = {
+        games: "الألعاب",
         notes: "المفكرة",
         calc: "الحاسبة",
         todo: "المهام",
@@ -393,19 +410,150 @@
         info: "عن النظام"
       };
 
+      // Flappy Bird
+      const canvas = byId("flappyCanvas");
+      const ctx = canvas.getContext("2d");
+      let fbRaf = null, fbRunning = false, fbOver = false;
+      let birdY = 170, birdVy = 0, score = 0;
+      let best = Number(localStorage.getItem("happy_fb_best") || 0);
+      let pipes = [], frame = 0;
+      byId("fbBest").textContent = best;
+
+      function resetFlappy() {
+        birdY = 170; birdVy = 0; score = 0; pipes = []; frame = 0; fbOver = false;
+        byId("fbScore").textContent = "0";
+      }
+
+      function drawFlappy() {
+        ctx.fillStyle = "#0ea5e9";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = "#16a34a";
+        pipes.forEach((p) => {
+          ctx.fillRect(p.x, 0, 44, p.top);
+          ctx.fillRect(p.x, p.top + 105, 44, canvas.height - p.top - 105);
+        });
+
+        ctx.fillStyle = "#15803d";
+        ctx.fillRect(0, canvas.height - 24, canvas.width, 24);
+
+        ctx.fillStyle = "#facc15";
+        ctx.beginPath();
+        ctx.arc(78, birdY, 14, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (!fbRunning && !fbOver) {
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "bold 18px sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("اضغط للطيران", canvas.width / 2, canvas.height / 2);
+        }
+        if (fbOver) {
+          ctx.fillStyle = "rgba(2,6,23,0.65)";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "bold 22px sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("انتهت الجولة • " + score, canvas.width / 2, canvas.height / 2 - 8);
+          ctx.font = "14px sans-serif";
+          ctx.fillText("اضغط لإعادة اللعب", canvas.width / 2, canvas.height / 2 + 22);
+        }
+      }
+
+      function loopFlappy() {
+        if (!fbRunning) return;
+        frame++;
+        birdVy += 0.42;
+        birdY += birdVy;
+
+        if (frame % 95 === 0) {
+          const top = 36 + Math.random() * 155;
+          pipes.push({ x: canvas.width, top, passed: false });
+        }
+
+        for (let i = pipes.length - 1; i >= 0; i--) {
+          const p = pipes[i];
+          p.x -= 2.3;
+          if (!p.passed && p.x + 44 < 78) {
+            p.passed = true;
+            score++;
+            byId("fbScore").textContent = String(score);
+            if (score > best) {
+              best = score;
+              localStorage.setItem("happy_fb_best", String(best));
+              byId("fbBest").textContent = String(best);
+            }
+          }
+          const hitX = 78 + 12 > p.x && 78 - 12 < p.x + 44;
+          const hitY = birdY - 12 < p.top || birdY + 12 > p.top + 105;
+          if (hitX && hitY) { fbRunning = false; fbOver = true; }
+          if (p.x < -50) pipes.splice(i, 1);
+        }
+
+        if (birdY + 14 > canvas.height - 24 || birdY < 14) {
+          fbRunning = false;
+          fbOver = true;
+        }
+
+        drawFlappy();
+        if (fbRunning) {
+          fbRaf = requestAnimationFrame(loopFlappy);
+        } else {
+          drawFlappy();
+        }
+      }
+
+      function flap() {
+        if (!fbRunning) {
+          resetFlappy();
+          fbRunning = true;
+          birdVy = -7.2;
+          cancelAnimationFrame(fbRaf);
+          fbRaf = requestAnimationFrame(loopFlappy);
+          return;
+        }
+        birdVy = -7.2;
+      }
+
+      canvas.addEventListener("pointerdown", flap);
+      byId("fbStartBtn").addEventListener("click", flap);
+      window.addEventListener("keydown", (e) => {
+        if (e.code === "Space" && !byId("view-games").classList.contains("hidden")) {
+          e.preventDefault();
+          flap();
+        }
+      });
+
+      function stopFlappy() {
+        fbRunning = false;
+        cancelAnimationFrame(fbRaf);
+      }
+
       function openView(name) {
-        Object.keys(titles).forEach((k) => byId("view-" + k).classList.toggle("hidden", k !== name));
+        stopFlappy();
+        document.querySelectorAll(".app-screen").forEach((el) => el.classList.add("hidden"));
+        const target = byId("view-" + name);
+        if (target) target.classList.remove("hidden");
+        byId("appContent").scrollTop = 0;
         byId("appTitle").textContent = titles[name] || "HappyOS";
         byId("appView").classList.remove("hidden");
+        if (name === "games") {
+          resetFlappy();
+          drawFlappy();
+        }
+      }
+
+      function closeView() {
+        stopFlappy();
+        byId("appView").classList.add("hidden");
       }
 
       document.querySelectorAll("[data-open]").forEach((btn) => {
         btn.addEventListener("click", () => openView(btn.getAttribute("data-open")));
       });
-      byId("closeApp").addEventListener("click", () => byId("appView").classList.add("hidden"));
-      byId("homeBar").addEventListener("click", () => byId("appView").classList.add("hidden"));
+      byId("closeApp").addEventListener("click", closeView);
+      byId("homeBar").addEventListener("click", closeView);
 
-      // صفحات السحب والنقاط
       const pagesEl = byId("pages");
       const dots = document.querySelectorAll(".dot");
       pagesEl.addEventListener("scroll", () => {
@@ -419,7 +567,6 @@
         });
       });
 
-      // الوقت والتاريخ
       function syncClock() {
         const now = new Date();
         const hm = now.toLocaleTimeString("ar-IQ", { hour: "2-digit", minute: "2-digit" });
@@ -430,7 +577,6 @@
       syncClock();
       setInterval(syncClock, 15000);
 
-      // المفكرة
       const notesArea = byId("notesArea");
       notesArea.value = localStorage.getItem("happy_phone_notes") || "";
       byId("saveNotes").addEventListener("click", () => {
@@ -443,7 +589,6 @@
         byId("notesMsg").textContent = "تم المسح.";
       });
 
-      // الحاسبة
       let expr = "";
       const keys = ["7","8","9","/","4","5","6","*","1","2","3","-","C","0","=","+"];
       keys.forEach((k) => {
@@ -468,7 +613,6 @@
         byId("calcGrid").appendChild(b);
       });
 
-      // المهام
       let todos = JSON.parse(localStorage.getItem("happy_phone_todos") || "[]");
       function renderTodos() {
         const list = byId("todoList");
@@ -499,7 +643,6 @@
       });
       renderTodos();
 
-      // المؤقت
       let sec = 0, interval = null;
       function drawTimer() {
         const m = String(Math.floor(sec / 60)).padStart(2, "0");
@@ -514,7 +657,6 @@
         clearInterval(interval); interval = null; sec = 0; drawTimer();
       });
 
-      // الإعدادات
       const savedName = localStorage.getItem("happy_phone_name") || "مرتضى";
       const savedTheme = localStorage.getItem("happy_phone_theme") || "";
       byId("nameInput").value = savedName;
